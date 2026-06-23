@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sudoku Intelligence Solver</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+
+        <h1>🧩 Sudoku Intelligence Solver</h1>
+
+        <p>
+            Solve Sudoku puzzles manually or automatically
+        </p>
+
+        <button id="themeToggle">
+            🌙
+        </button>
+
+    </header>
+
+    <div class="dashboard">
+
+        <!-- Sudoku Board -->
+
+        <section class="card sudoku-card">
+
+            <h2>🧩 Sudoku Board</h2>
+
+            <div id="sudokuGrid"></div>
+
+        </section>
+
+        <!-- Controls -->
+
+        <section class="card controls-card">
+
+            <h2>🎮 Controls</h2>
+
+            <input
+                type="text"
+                id="playerName"
+                placeholder="Enter Your Name">
+
+           <select id="difficulty">
+                <option value="easy">🟢 Easy</option>
+                <option value="medium">🟡 Medium</option>
+                <option value="hard">🔴 Hard</option>
+                <option value="expert">⚫ Expert</option>
+            </select>
+
+            <div class="controls-buttons">
+
+            <button onclick="loadSample()">
+                📥 Load Sample
+            </button>
+
+            <button onclick="startManualPlay()">
+                🎮 Play Yourself
+            </button>
+            <button onclick="stopTimer()">
+                ⏸ Stop Timer
+            </button>
+
+    <button onclick="solveSudoku()">
+        🤖 Auto Solve
+    </button>
+
+    <button onclick="finishManualGame()">
+        🏁 Finished Puzzle
+    </button>
+
+    <button onclick="resetBoard()">
+        ♻ Reset Board
+    </button>
+
+</div>
+        </section>
+
+
+        <!-- Statistics -->
+
+        <section class="card stats-card">
+
+            <h2>📊 Statistics</h2>
+
+        <div id="stats">
+
+    <div class="stat-box">
+
+        <span>📦 Empty Cells</span>
+
+        <h3 id="emptyCells">
+            81
+        </h3>
+
+    </div>
+
+    <div class="stat-box">
+
+        <span>✅ Filled Cells</span>
+
+        <h3 id="filledCells">
+            0
+        </h3>
+
+    </div>
+
+    <div class="stat-box">
+
+        <span>🎯 Difficulty</span>
+
+        <h3 id="difficultyText">
+            Hard
+        </h3>
+
+    </div>
+
+</div>
+
+        </section>
+
+        
+        <!-- Timer -->
+
+        <section class="card timer-card">
+
+            <h2>⏱ Timer</h2>
+
+            <div class="big-number" id="timer">
+
+                00:00
+
+            </div>
+
+        </section>
+
+        <!-- Solver Status -->
+
+        <section class="card status-card">
+
+            <h2>🚀 Solver Status</h2>
+
+            <div id="status">
+
+                Waiting for Player...
+
+            </div>
+
+        </section>
+
+        <!-- Recent Solves -->
+
+        <section class="card history-card">
+
+            <h2>📜 Recent Solves</h2>
+
+            <ul id="solveHistory">
+
+                <li>
+                    No records yet
+                </li>
+
+            </ul>
+
+        </section>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

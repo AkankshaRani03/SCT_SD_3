@@ -1,0 +1,562 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:
+    radial-gradient(circle at top left,#7c3aed,transparent 35%),
+    radial-gradient(circle at top right,#06b6d4,transparent 35%),
+    radial-gradient(circle at bottom,#ec4899,transparent 25%),
+    #0f172a;
+
+    color:white;
+
+    padding:30px;
+}
+
+.container{
+
+    max-width:1400px;
+    margin:auto;
+}
+
+header{
+
+    text-align:center;
+    margin-bottom:30px;
+    position:relative;
+}
+
+header h1{
+
+    font-size:3rem;
+
+    background:
+    linear-gradient(
+        90deg,
+        #38bdf8,
+        #a855f7,
+        #ec4899
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+header p{
+
+    color:#cbd5e1;
+    margin-top:10px;
+}
+
+#themeToggle{
+
+    position:absolute;
+    right:0;
+    top:0;
+
+    width:60px;
+    height:60px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #06b6d4,
+        #3b82f6
+    );
+
+    color:white;
+
+    font-size:1.4rem;
+
+    cursor:pointer;
+}
+
+/* ===================== BENTO DASHBOARD ===================== */
+/* Named areas instead of guessed spans, so every cell is used on
+   purpose and nothing is left empty:
+
+   board   controls controls
+   board   stats    stats
+   board   timer    status
+   history history  history
+*/
+
+.dashboard{
+
+    display:grid;
+
+    grid-template-columns: 3fr 1fr 1fr;
+
+    grid-template-areas:
+        "board controls controls"
+        "board stats    stats"
+        "board timer    status"
+        "history history history";
+
+    gap:20px;
+
+    align-items:stretch;
+}
+
+.sudoku-card{    grid-area: board;    }
+.controls-card{  grid-area: controls; }
+.stats-card{     grid-area: stats;    }
+.timer-card{     grid-area: timer;    }
+.status-card{    grid-area: status;   }
+.history-card{   grid-area: history;  }
+
+.card{
+
+    background:
+    rgba(255,255,255,.08);
+
+    backdrop-filter:
+    blur(20px);
+
+    border-radius:24px;
+
+    padding:25px;
+
+    transition:.3s;
+}
+
+.card:hover{
+
+    transform:
+    translateY(-6px);
+
+    box-shadow:
+    0 0 20px rgba(
+        56,
+        189,
+        248,
+        .4
+    );
+}
+
+.card h2{
+
+    color:#38bdf8;
+    margin-bottom:15px;
+    font-size:1.15rem;
+}
+
+/* Sudoku board card: large hero, content centered (incl. extra
+   vertical room beside the shorter rail cards) */
+
+.sudoku-card{
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(255,255,255,.08),
+        rgba(255,255,255,.04)
+    );
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+}
+
+.sudoku-card h2{
+    align-self:flex-start;
+}
+
+/* Sudoku Grid */
+
+#sudokuGrid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(9,50px);
+
+    grid-template-rows:
+    repeat(9,50px);
+
+    gap:0;
+
+    margin:20px auto 0;
+
+    border:3px solid black;
+
+    background:white;
+}
+
+#sudokuGrid input{
+
+    width:50px;
+
+    height:50px;
+
+    border:1px solid #999;
+
+    background:white;
+
+    color:#1d4ed8;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    text-align:center;
+
+    outline:none;
+
+    border-radius:0;
+}
+
+#sudokuGrid input:focus{
+
+    background:#dbeafe;
+}
+
+/* Given (puzzle clue) cells - locked, styled distinctly from player input */
+
+#sudokuGrid input.given{
+
+    background:#e2e8f0;
+
+    color:#0f172a;
+
+    cursor:not-allowed;
+}
+
+/* Cells filled in by the Auto Solver */
+
+#sudokuGrid input.solved{
+
+    color:#16a34a;
+}
+
+/* Sudoku 3x3 borders */
+
+.border-right{
+
+    border-right:
+    3px solid black !important;
+}
+
+.border-bottom{
+
+    border-bottom:
+    3px solid black !important;
+}
+
+/* ===================== CONTROLS CARD ===================== */
+
+input,
+select{
+
+    width:100%;
+
+    padding:12px 16px;
+
+    background:
+    rgba(255,255,255,.08);
+
+    border:
+    1px solid rgba(
+        255,
+        255,
+        255,
+        .15
+    );
+
+    color:white;
+
+    border-radius:14px;
+
+    outline:none;
+
+    font-size:0.95rem;
+
+    margin-bottom:12px;
+
+    backdrop-filter:blur(10px);
+}
+
+input::placeholder{
+
+    color:#cbd5e1;
+}
+
+select option{
+
+    color:black;
+}
+
+/* Two-column button grid keeps the controls card compact instead
+   of a tall single-file stack of six buttons */
+
+.controls-buttons{
+
+    display:grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap:10px;
+}
+
+button{
+
+    padding:11px 10px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-weight:600;
+
+    font-size:0.85rem;
+
+    line-height:1.3;
+
+    transition:.3s;
+
+    background:
+    linear-gradient(
+        135deg,
+        #06b6d4,
+        #3b82f6
+    );
+}
+
+.controls-buttons button{
+
+    width:100%;
+
+    margin:0;
+}
+
+button:hover{
+
+    transform:
+    translateY(-2px);
+}
+
+/* ===================== STATS CARD ===================== */
+/* Three stat boxes in a single compact row rather than stacked,
+   so the card height matches its neighbours instead of towering */
+
+#stats{
+
+    display:flex;
+    flex-direction:row;
+    gap:12px;
+}
+
+.stat-box{
+
+    flex:1;
+
+    background:rgba(255,255,255,.08);
+
+    padding:14px 8px;
+
+    border-radius:14px;
+
+    text-align:center;
+
+    border:1px solid rgba(255,255,255,.1);
+}
+
+.stat-box span{
+
+    color:#cbd5e1;
+
+    font-size:.78rem;
+
+    display:block;
+}
+
+.stat-box h3{
+
+    margin-top:6px;
+
+    color:#38bdf8;
+
+    font-size:1.4rem;
+}
+
+/* ===================== TIMER / STATUS CARDS ===================== */
+/* Equal-height, content-centered, no forced min-height leaving
+   dead space */
+
+.timer-card,
+.status-card{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+}
+
+.big-number{
+
+    font-size:2.2rem;
+
+    font-weight:bold;
+
+    color:#38bdf8;
+
+    text-shadow:
+    0 0 15px rgba(
+        56,
+        189,
+        248,
+        .5
+    );
+}
+
+#status{
+
+    font-size:1.05rem;
+
+    color:#facc15;
+}
+
+/* ===================== HISTORY CARD ===================== */
+/* Rows styled as pills, consistent with the stat-box language,
+   instead of a default bulleted list */
+
+#solveHistory{
+
+    list-style:none;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+}
+
+#solveHistory li{
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    padding:10px 16px;
+
+    border-radius:12px;
+
+    font-size:.95rem;
+}
+
+/* ===================== THEME ===================== */
+
+.light-mode{
+
+    background:#f8fafc;
+
+    color:#0f172a;
+}
+
+.light-mode .card{
+
+    background:white;
+}
+
+.light-mode #sudokuGrid input{
+
+    background:white;
+    color:#1d4ed8;
+}
+
+.light-mode #sudokuGrid input.given{
+
+    background:#e2e8f0;
+    color:#0f172a;
+}
+
+.light-mode .stat-box,
+.light-mode #solveHistory li{
+
+    background:rgba(15,23,42,.05);
+}
+
+/* ===================== RESPONSIVE ===================== */
+
+@media(max-width:1100px){
+
+    .dashboard{
+
+        grid-template-columns: 1fr 1fr;
+
+        grid-template-areas:
+            "board   board"
+            "controls stats"
+            "timer   status"
+            "history history";
+    }
+
+    #sudokuGrid{
+
+        transform:scale(.85);
+
+        transform-origin:top center;
+    }
+}
+
+@media(max-width:700px){
+
+    .dashboard{
+
+        grid-template-columns: 1fr;
+
+        grid-template-areas:
+            "board"
+            "controls"
+            "stats"
+            "timer"
+            "status"
+            "history";
+    }
+
+    header h1{
+
+        font-size:2rem;
+    }
+
+    #sudokuGrid{
+
+        transform:scale(.78);
+
+        transform-origin:top center;
+    }
+
+    #stats{
+
+        flex-direction:column;
+    }
+
+    .controls-buttons{
+
+        grid-template-columns: 1fr 1fr;
+    }
+}
